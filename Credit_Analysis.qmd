@@ -1,0 +1,79 @@
+---
+title: "Credit Rating Analysis with R"
+subtitle: "Exploratory Statistics and Regression Modeling"
+author: "Alexis Peartree"
+date: "2026-01-12"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Project overview
+
+This academic portfolio analysis uses the supplied `Credit.csv` dataset to explore relationships between financial characteristics and credit ratings. It demonstrates reproducible data inspection, visualization, descriptive statistics, and linear regression using base R. The results describe this dataset; they should not be treated as a production credit-scoring system.
+
+## Dataset and preparation
+
+The supplied data contains 400 observations. Variables used include `Income`, `Limit`, `Rating`, `Cards`, `Married`, and `Balance`. Demographic fields appear in the data but are not included in the multiple regression model.
+
+```{r}
+credit <- read.csv("Credit.csv", row.names = 1, stringsAsFactors = FALSE)
+stopifnot(all(c("Income", "Limit", "Rating", "Cards", "Married", "Balance") %in% names(credit)))
+credit$Gender <- trimws(credit$Gender)
+credit$Married <- factor(trimws(credit$Married))
+dim(credit)
+colSums(is.na(credit))
+head(credit[, 1:5])
+sapply(credit[c("Income", "Cards", "Gender")], class)
+```
+
+## Descriptive analysis
+
+```{r}
+income_stats <- c(Mean = mean(credit$Income), Min = min(credit$Income),
+                  Max = max(credit$Income), StDev = sd(credit$Income),
+                  Variance = var(credit$Income))
+income_stats
+boxplot(credit$Income, xlab = "Income", main = "Income distribution")
+boxplot(Income ~ Gender, data = credit, xlab = "Gender", ylab = "Income", main = "Income by gender")
+```
+
+## Rating distribution and normality
+
+The original exercise observed that the rating distribution was not approximately normal, based on its histogram and Q-Q plot. A Q-Q plot of the raw response is not, by itself, a diagnostic of the regression residual assumptions.
+
+```{r}
+hist(credit$Rating, main = "Credit rating distribution", xlab = "Rating")
+qqnorm(credit$Rating)
+qqline(credit$Rating)
+```
+
+## Regression analysis
+
+The simple model explores credit rating against income. The multiple model includes income, limit, number of cards, marital status, and balance. The original academic report showed in-sample R-squared values of approximately **0.6263** and **0.9958**, respectively. Re-run the analysis to verify values from your local dataset.
+
+```{r}
+options(scipen = 4)
+simple_model <- lm(Rating ~ Income, data = credit)
+multiple_model <- lm(Rating ~ Income + Limit + Cards + Married + Balance, data = credit)
+summary(simple_model)
+summary(multiple_model)
+plot(Rating ~ Income, data = credit, xlab = "Income", ylab = "Credit rating", main = "Credit rating vs income")
+abline(simple_model, col = "red", lwd = 2)
+```
+
+## Interpretation and limitations
+
+- Including more variables substantially increases the in-sample fit, but this does **not** establish out-of-sample predictive accuracy.
+- The predictors may be correlated with each other, and the analysis does not establish causation.
+- A deployable financial model would require out-of-sample testing, model diagnostics, governance, and fairness review.
+- Results depict analysis of a teaching dataset, not a recommendation to use demographic characteristics in lending decisions.
+
+## Reproducibility
+
+Install R and Quarto, place `Credit.csv` alongside this file, then render using `quarto render credit_analysis.qmd`. The script `credit_analysis.R` contains the core analysis for use in RStudio.
