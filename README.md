@@ -1,6 +1,6 @@
 # Credit Rating Analysis | R & Statistical Modeling
 
-**Exploratory data analysis · Regression modeling · Financial analytics · Reproducible reporting**
+**Exploratory Data Analysis · Regression Modeling · Financial Analytics · Reproducible Reporting**
 
 ## Executive overview
 
