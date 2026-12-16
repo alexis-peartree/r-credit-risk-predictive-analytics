@@ -29,6 +29,27 @@ The original exercise reported these **in-sample** results:
 
 The expanded model explains substantially more variation **within this dataset**. That is not evidence of out-of-sample predictive accuracy, model fairness, or causation. These figures came from my original report and should be checked again when rerunning the project.
 
+## 📊 Statistical Visualizations
+
+### 1. Credit Rating vs. Income
+<img width="1022" height="657" alt="Credit Rating Regression" src="https://github.com/user-attachments/assets/3cde1963-28c9-4847-8332-dbda4fd0c3cb" />
+
+**Insight:** Income demonstrates a positive relationship with credit rating.
+The simple linear regression explains approximately 62.63% of the
+variation in credit ratings within the dataset.
+
+### 2. Credit Rating Distribution
+<img width="1010" height="677" alt="Credit Rating Histogram" src="https://github.com/user-attachments/assets/a51ddd1a-baab-4e03-a7dd-7fcf7e903a70" />
+
+**Insight:** Credit ratings exhibit a right-skewed distribution,
+highlighting the importance of examining distributional characteristics.
+
+### 3. Normality Assessment
+<img width="990" height="667" alt="Credit Rating Q-Q Plot" src="https://github.com/user-attachments/assets/e327447f-1585-48aa-bc95-2ac34320ccd8" />
+
+**Insight:** Deviations from the reference line suggest that
+credit ratings are not normally distributed.
+
 ## My approach
 
 1. **Prepared the data:** imported the CSV into R, checked required fields and missing values, and standardized category formatting.
