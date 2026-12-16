@@ -90,4 +90,4 @@ Adapted from my January 12, 2026 R refresher coursework. The assignment instruct
 
 ---
 
-*Alexis Peartree*
+**Author:** Alexis Peartree
