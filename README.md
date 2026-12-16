@@ -38,9 +38,9 @@ The expanded model explains substantially more variation **within this dataset**
 
 ## Explore the work
 
-- **[R analysis script](credit_analysis.R)**: data preparation, statistics, visualizations, and regression code.
-- **[Quarto report](credit_analysis.qmd)**: a readable, reproducible walkthrough with narrative and code outputs.
-- `Credit.csv`: input data required to execute the analysis; publish only if redistribution is permitted.
+- **Credit_Analysis.R** **:** data preparation, statistics, visualizations, and regression code.
+- **Credit_Analysis.qmd** **:** a readable, reproducible walkthrough with narrative and code outputs.
+- **Credit.csv** **:** input data required to execute the analysis; publish only if redistribution is permitted.
 
 ## Run locally
 
